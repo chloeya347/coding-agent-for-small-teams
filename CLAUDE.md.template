@@ -97,17 +97,18 @@ Keep this short. Point Claude to the important entrypoints instead of explaining
 
 Skills are on-demand workflows. They do not replace the always-on rules in `.claude/rules/`.
 
-For ordinary code development, follow the pipeline in order:
+For ordinary code development:
 
-1. `/clarify-task` - writes the one-page feature doc (location above).
-2. `/tdd` - turns the doc's success criteria into failing tests.
-3. `/feature-dev` - implements to green, verifies behavior (`/verify-change`),
-   reconciles the doc.
-4. `/code-review` - final gate on the diff.
-5. Submit the PR.
+- `/clarify-task` for any non-trivial change; writes the one-page feature doc
+  (location above).
+- `/feature-dev` to implement it: tests where they pay off, verify per the doc's
+  plan, reconcile the doc.
+- `/code-review` before the PR; for non-trivial changes run it independently - a
+  fresh reviewer (subagent or teammate) given only the feature doc and the diff.
+- `/tdd` and `/verify-change` work standalone; bug fixes always start with a
+  reproducing test.
 
-Trivial changes skip the pipeline; `/tdd` and `/verify-change` also work standalone
-for bug fixes and small changes.
+Trivial changes skip the doc; keep review and verify.
 
 For platform work touching storage, databases, jobs, or deployments:
 

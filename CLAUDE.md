@@ -33,12 +33,13 @@ This starter replaces the V1 robotics layer with a lightweight data platform ext
 repos that manage storage, databases, jobs, dataset exports, and shared deployments:
 
 - Always-on rules are deliberately minimal: `coding-style` and `behavioral-guidelines` only.
-- On-demand skills carry the workflows and form a pipeline:
-  `clarify-task -> tdd -> feature-dev -> code-review -> PR`. `clarify-task` writes the
-  one-page feature doc (what + how); `tdd` turns its success criteria into failing tests;
-  `feature-dev` implements to green, verifies (via `verify-change`), and reconciles the
-  doc; `code-review` is the final gate before the PR. `platform-debug-loop` is the
-  off-ramp when behavior diverges.
+- On-demand skills are independent tools with a light default flow:
+  `clarify-task -> feature-dev -> code-review -> PR`. `clarify-task` writes the one-page
+  feature doc (what + how); `feature-dev` implements it (tests where they pay off,
+  verify via `verify-change`) and reconciles the doc; `code-review` is an independent
+  check - for non-trivial changes a fresh reviewer gets only the doc and the diff.
+  `tdd` is a standalone tool; `platform-debug-loop` is the off-ramp when behavior
+  diverges.
 - The feature doc is the only per-change artifact: one file, one page, updated in place.
   Do not reintroduce spec/plan/tasks bundles.
 - The safety boundary (storage, databases, migrations, exports, deployments) lives in the

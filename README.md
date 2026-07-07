@@ -62,10 +62,10 @@ always-on context small.
 
 ### On-demand skills
 
-- `skills/clarify-task/` - The planning stage of the pipeline
-  (`clarify-task -> tdd -> feature-dev -> code-review -> PR`). Clarifies goal,
-  risk, and verification for any non-trivial work, then writes the one-page
-  feature doc (what + how) the rest of the pipeline consumes.
+- `skills/clarify-task/` - The planning step of the default flow
+  (`clarify-task -> feature-dev -> code-review -> PR`). Clarifies goal, risk,
+  and verification for any non-trivial work, then writes the one-page feature
+  doc (what + how) the other skills consume.
 - `skills/platform-debug-loop/` - Use when an upload, ingest, export, job, API,
   storage, or deployment behavior is failing and the failing layer is unclear.
 

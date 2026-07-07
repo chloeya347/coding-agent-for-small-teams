@@ -16,18 +16,13 @@ proves the code works.
 - Fixing a bug; write a test that reproduces it first
 - Refactoring; existing tests are your safety net
 
-## As a pipeline stage
+## With a feature doc
 
-In the team pipeline (`/clarify-task -> /tdd -> /feature-dev -> /code-review -> PR`),
-this skill runs right after the feature doc is written and before implementation starts:
-
-- Turn each of the doc's success criteria into at least one failing test (RED), failing
-  for the right reason. `/feature-dev` then implements to green.
-- If a criterion cannot be expressed as a test, that is a doc problem: flag it and sharpen
-  the criterion in the doc rather than skipping it silently.
-- The RED-GREEN-REFACTOR micro-cycle below still applies to each new slice of behavior
-  discovered during implementation.
-- Works without a doc too: bug fixes and small changes use the bug-fix variant below.
+Optional, but effective when the logic is testable: a feature doc's success criteria are
+ready-made test cases. Turn the ones that are cheap to test (pure logic, data
+transforms, contract edges) into failing tests before implementing. If a criterion
+cannot be expressed as a test, flag it and sharpen it in the doc rather than skipping it
+silently. Works without a doc too.
 
 ## The Cycle
 

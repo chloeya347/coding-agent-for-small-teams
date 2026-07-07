@@ -12,9 +12,26 @@ meaningful quality issues, not to nitpick style a formatter already handles.
 
 ## When to Activate
 
-- As the final gate of the team pipeline: after `/feature-dev` finishes implementing
-  and verifying, before the PR is opened
-- After writing or modifying a meaningful chunk of code outside the pipeline
+- After writing or modifying a meaningful chunk of code
+- Before committing to a shared branch or opening a PR
+
+## Review independently
+
+The reviewer should not be the mind that wrote the code. For non-trivial changes, run
+this skill as a fresh, independent pass: spawn a subagent (or ask a teammate) and give
+it exactly two inputs - the feature doc and the diff. Withhold the implementation
+conversation and reasoning.
+
+The independent reviewer:
+
+1. Reads the doc's "What" and success criteria first and forms its own expectation of
+   the behavior before reading any code.
+2. Devises the test cases the criteria imply, then checks which of them exist in the
+   diff. Missing ones are findings, not footnotes.
+3. Walks the checklist below on the diff.
+
+This restores the "no one grades their own homework" property without requiring the
+implementer to write every test first.
 
 ## How to Run
 
