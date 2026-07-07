@@ -1,0 +1,122 @@
+# CLAUDE.md
+
+Copy this template to `CLAUDE.md` in a target repo. This file is project-specific. Fill in every `<...>` marker, and delete sections that do not apply.
+
+Keep shared team context in:
+
+- Rules: `.claude/rules/`
+- Skills: `.claude/skills/`
+
+## Project overview
+
+- **Project goal**: <What this project is trying to achieve.>
+- **Project type**: <data platform, web service, pipeline, internal tool, other>
+- **Main stack**: <Languages, frameworks, database, object storage, job runner, wrapped tools.>
+- **Runtime targets**: <local dev machine, docker compose, team server / NAS, cloud, other>
+- **Primary users**: <Researchers, ML engineers, operators, app developers, etc.>
+- **Docs**: <Where the authoritative docs live and any language or authority conventions.>
+- **Feature docs**: <Where the one-page feature docs written by `/clarify-task` live,
+  e.g. `plans/`. These are working documents per change, not authoritative project docs.>
+
+## Platform context
+
+Fill this section only if the repo is a data platform or service with storage, jobs, or
+deployments.
+
+- **Services**: <The running pieces: API, frontend, worker, database, storage, etc.>
+- **Database**: <Engine, where the schema's source of truth lives, migration tool.>
+- **Object storage**: <Storage system, buckets/prefixes, what lives where.>
+- **Jobs / pipeline**: <How background work runs: job table, queue, poller, schedules.>
+- **Wrapped tools**: <External CLIs or libraries the platform wraps, and their configs.>
+- **Data flow**: <One line: how data enters, moves through, and leaves the platform.>
+
+## Safety boundary
+
+This section is the project's safety contract; there is no separate safety rule file.
+Baseline posture: start read-only around shared state, prefer dry runs and previews, list
+exact paths or keys before any delete or overwrite, and always say which environment
+verification ran in (unit tests, local stack, or shared deployment).
+
+- **Default verification environment**: <unit tests, local stack, shared deployment>
+- **Shared deployment**: <What counts as the team's live deployment and how to recognize it.>
+- **Local stack**: <How to run a disposable local copy, if possible.>
+
+Claude must not automatically run:
+
+- <Command or command pattern that deletes or overwrites stored data or datasets.>
+- <Command or command pattern that runs destructive migrations against a shared database.>
+- <Command or command pattern that removes stateful volumes or interrupts shared services.>
+
+Claude must ask for confirmation before:
+
+- Deleting or overwriting blobs, buckets, or exported datasets.
+- Running migrations against the shared database.
+- Restarting, redeploying, or reconfiguring the shared deployment.
+- Long-running ingest, export, or backfill jobs.
+
+## Data and artifacts
+
+Deleting or overwriting any of these follows the confirmation flow in the safety
+boundary above.
+
+- **Raw / ingested data**: <Where uploads and raw data land; whether they are the only copy.>
+- **Exported datasets**: <Where exports go, versioning convention, who consumes them.>
+- **Database**: <Shared database location and how to get a local/throwaway one.>
+- **Logs**: <Log locations per service, job logs, dashboards.>
+- **Do not overwrite**: <Artifacts that require explicit confirmation before overwrite or deletion.>
+
+## Commands
+
+Use `N/A` for commands this project does not have.
+
+- **Install dependencies**: `<install command>`
+- **Run tests**: `<test command>`
+- **Lint / format**: `<lint or format command>`
+- **Run local stack**: `<compose or dev-server command>`
+- **Migrations**: `<migration command>`
+- **Frontend dev**: `<frontend command>`
+
+Command context:
+
+- **Preferred working directory**: `<repo root or subdirectory>`
+- **Required environment**: `<venv, Docker, node version, system packages>`
+
+## Architecture notes
+
+Keep this short. Point Claude to the important entrypoints instead of explaining the whole codebase.
+
+- **API entrypoint**: `<path>` - <Where routes and app setup live.>
+- **Service logic**: `<path>` - <Where business rules live.>
+- **Worker / jobs**: `<path>` - <Where job handling lives.>
+- **Migrations**: `<path>` - <Migration tool config and versions.>
+- **Frontend**: `<path>` - <Where UI code lives.>
+- **Deploy configs**: `<path>` - <Compose files, pipeline configs.>
+- **Tests**: `<path>` - <Where relevant tests live.>
+
+## Skills routing
+
+Skills are on-demand workflows. They do not replace the always-on rules in `.claude/rules/`.
+
+For ordinary code development, follow the pipeline in order:
+
+1. `/clarify-task` - writes the one-page feature doc (location above).
+2. `/tdd` - turns the doc's success criteria into failing tests.
+3. `/feature-dev` - implements to green, verifies behavior (`/verify-change`),
+   reconciles the doc.
+4. `/code-review` - final gate on the diff.
+5. Submit the PR.
+
+Trivial changes skip the pipeline; `/tdd` and `/verify-change` also work standalone
+for bug fixes and small changes.
+
+For platform work touching storage, databases, jobs, or deployments:
+
+- Start with `/clarify-task` unless the task is already narrow, safe, and well-scoped.
+- Use `/platform-debug-loop` when something is failing and the failing layer is unclear.
+
+## Project-specific notes
+
+- **Known risks**: <Data risks, flaky tests, fragile configs, unsafe defaults.>
+- **Conventions**: <Naming, branches, dataset naming, job naming, logging conventions.>
+- **Open questions**: <Questions the team has not resolved yet.>
+- **Gotchas**: <Things a newcomer or agent is likely to miss.>
