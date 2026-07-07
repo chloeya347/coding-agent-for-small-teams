@@ -1,6 +1,6 @@
 ---
 name: clarify-task
-description: Use this skill as the entry clarification step for any task when the goal, risk, inputs/outputs, or verification method is unclear. For implementation work it ends by writing the one-page feature doc (what the feature is + how it will be implemented) that feeds the pipeline /tdd -> /feature-dev -> /code-review -> PR. Use before non-trivial implementation, commands, data work, schema or migration changes, integration, debugging, or work that touches hard-to-reverse state such as shared databases, object storage, exported datasets, or shared deployments.
+description: Use this skill as the entry clarification step for any task when the goal, risk, inputs/outputs, or verification method is unclear. For implementation work it ends by writing the one-page feature doc (what the feature is + how it will be implemented) that the other skills consume. Use before non-trivial implementation, commands, data work, schema or migration changes, integration, debugging, or work that touches hard-to-reverse state such as shared databases, object storage, exported datasets, or shared deployments.
 metadata:
   origin: team-dev-starter
 ---
@@ -65,10 +65,9 @@ Clarify only what matters for the next step:
 
 For implementation work (Code, Data, Schema, Integration, Jobs, Deployment), end the
 clarification pass by writing one document: the feature doc. It is the spec for the
-change and feeds the rest of the pipeline
-(`/clarify-task -> /tdd -> /feature-dev -> /code-review -> PR`): `/tdd` turns its
-success criteria into failing tests, `/feature-dev` implements to green and reconciles
-it, and `/code-review` and `/verify-change` check the result against it.
+change and what the other skills consume: `/feature-dev` implements and reconciles it,
+`/code-review` measures the diff against it (independently for non-trivial changes),
+and `/tdd` and `/verify-change` check its criteria as tests and observed runs.
 
 - One document per feature, one page. No separate spec/plan/tasks files.
 - Location: wherever the target repo's `CLAUDE.md` says feature docs live
